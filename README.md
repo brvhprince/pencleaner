@@ -11,6 +11,26 @@ src-tauri     IPC commands, progress channels, app state
 ui            Svelte 5 frontend (Vite root)
 ```
 
+## Prerequisites
+
+- **Xcode command line tools** (compiler and linker): `xcode-select --install`
+- **Rust via [rustup](https://rustup.rs)**, not Homebrew's `rust`:
+  ```bash
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  source "$HOME/.cargo/env"   # or open a new terminal
+  ```
+  `rust-toolchain.toml` pins the Rust version. rustup reads that file and installs the
+  pinned version, with its components and the Windows target, the first time you run
+  `cargo` in this folder, so the first build is slow. Homebrew's `rust` ignores the file.
+  If you have it, `brew uninstall rust` first.
+- **Node 22** and **pnpm 10** (the versions CI uses).
+- Optional, for the Windows checks in `scripts/check.sh`: `cargo install cargo-xwin`,
+  and `brew install --cask wine-stable` to run the Windows tests locally.
+
+If `pnpm tauri dev` fails with `failed to run 'cargo metadata' ... No such file or
+directory (os error 2)`, `cargo` isn't installed or isn't on your `PATH`. Follow the
+Rust step above.
+
 ## Develop
 
 ```bash
